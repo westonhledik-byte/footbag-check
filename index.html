@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Stock Checker</title>
+</head>
+<body>
+    <h1>Dirtbag Classic 3‑Pack Stock Checker</h1>
+    <button onclick="checkStock()">Check Stock</button>
+
+    <p id="result"></p>
+
+    <script>
+        async function checkStock() {
+            const res = await fetch("/check");
+            const data = await res.json();
+
+            if (data.inStock) {
+                document.getElementById("result").innerText = "✅ IN STOCK";
+            } else {
+                document.getElementById("result").innerText = "❌ OUT OF STOCK";
+            }
+        }
+    </script>
+</body>
+</html>
